@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use Lumora in your work, please cite it as below."
 title: "Lumora: a local multi-model AI companion for guided calm in virtual reality"
 type: software
+license: MIT
 authors:
   - given-names: Babar
     family-names: Ali

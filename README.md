@@ -118,6 +118,12 @@ tests: `python -m pytest tests` in `vr_therapy_backend`.
 
 Use the **Cite this repository** button on GitHub, or [CITATION.cff](CITATION.cff).
 
+## Licence
+
+Lumora's own code is under the [MIT licence](LICENSE). Datasets, AI models, 3D models, fonts and other
+work made by others keep their own licences, and some allow non-commercial use only. See
+[THIRD_PARTY.md](THIRD_PARTY.md) and [DATA.md](research/DATA.md).
+
 ## Credits
 
 Made by Babar Ali and team as a final year project, BS Artificial Intelligence, Bahria University
