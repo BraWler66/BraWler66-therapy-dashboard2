@@ -18,4 +18,4 @@
 | `pleasant.py` | How sure the model must be before it calls something pleasant |
 | `emotion-seed1.json` | Results of the training run |
 
-EmpatheticDialogues is licensed for non-commercial use only (CC BY-NC 4.0), and so is a model trained on it here.
+EmpatheticDialogues is licensed for non-commercial use only (CC BY-NC 4.0). Treat the model trained on it the same way.

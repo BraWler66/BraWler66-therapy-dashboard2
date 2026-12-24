@@ -27,7 +27,7 @@ compared on those only (2,025 conversations).
 | Test | RoBERTa | Word counting | Earlier BERT |
 |---|---|---|---|
 | Described situations | **67.5%** [65.5, 69.6] | 53.3% [51.1, 55.4] | 42.4% [40.2, 44.5] |
-| First chat messages | **57.1%** [54.9, 59.3] | 46.2% [44.1, 48.3] | 41.2% [39.1, 43.5] |
+| First chat messages | **57.1%** [54.9, 59.3] | 46.2% [44.0, 48.3] | 41.2% [39.1, 43.5] |
 
 On described situations, RoBERTa alone was right 666 times and BERT alone 157 times. All four
 differences are larger than chance would explain (exact McNemar test, p < 0.001). The comparison
