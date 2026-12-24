@@ -183,7 +183,7 @@ async def _tag_text(text: str) -> Tuple[List[str], Optional[float]]:
     try:
         tag, confidence = await trace.run(
             "emotion", trace.LOCAL, emotion_service.tag_with_confidence(text),
-            lambda found: (found[0] or "not sure", round(found[1], 3)),
+            lambda found: (found[0] or trace.UNSURE, round(found[1], 3) if found[0] else None),
         )
     except Exception as e:
         logger.warning(f"Tagging unavailable: {type(e).__name__}")

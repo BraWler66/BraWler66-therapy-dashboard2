@@ -18,6 +18,7 @@ current_session: ContextVar[Optional[str]] = ContextVar("current_session", defau
 LOCAL = "this computer"
 CLOUD = "online service"
 RULES = "written rules"
+UNSURE = "not sure"  # the emotion reader named nothing
 KEPT = "kept in memory"  # made earlier and reused; no model ran
 
 # In the order they take part in a session
@@ -76,6 +77,9 @@ async def summary(session_id: str) -> list:
         good = [r for r in mine if r["ok"]]
         good = [r for r in good if r["engine"] != KEPT] or good
         last = good[-1] if good else None
+        named = [r for r in good if r["result"] != UNSURE]
+        if step == "emotion" and named:  # of all the messages, the feeling it was surest of
+            last = max(named, key=lambda r: r["confidence"] or 0)
         found.append({
             "step": step, "title": title, "model": model, "role": role,
             "calls": len(mine), "failures": sum(not r["ok"] for r in mine),

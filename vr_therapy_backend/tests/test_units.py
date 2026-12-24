@@ -239,3 +239,23 @@ def test_every_unhappy_feeling_has_a_fitting_reply_and_place(emotion_reader):
     assert unhappy <= reply_tags
     # A few feelings on their own do not point to a place; the gentlest one is used
     assert unhappy - place_tags <= {"jealous", "disgusted"}
+
+
+@pytest.mark.asyncio
+async def test_summary_shows_the_feeling_it_was_surest_of(monkeypatch):
+    from session import model_trace
+
+    def run(result, confidence):
+        return {"step": "emotion", "ok": True, "engine": model_trace.LOCAL, "milliseconds": 1,
+                "result": result, "confidence": confidence}
+
+    async def runs(session_id):
+        return found
+
+    monkeypatch.setattr(model_trace.db_manager, "get_model_runs", runs)
+    found = [run("anxious", 0.7), run("sad", 0.6), run(model_trace.UNSURE, None)]
+    shown = (await model_trace.summary("x"))[1]
+    assert (shown["result"], shown["confidence"]) == ("anxious", 0.7)
+    found = [run(model_trace.UNSURE, None)]
+    shown = (await model_trace.summary("x"))[1]
+    assert (shown["result"], shown["confidence"]) == ("not sure", 0)
