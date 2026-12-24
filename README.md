@@ -60,7 +60,7 @@ flowchart LR
 |---|---|
 | RoBERTa | [EmpatheticDialogues](https://github.com/facebookresearch/EmpatheticDialogues), public conversations written for research |
 | T5-large, TextCNN | Synthetic examples written by DeepSeek, not real patients |
-| Mistral 7B (LoRA) | A public dataset from Hugging Face; its name is still being confirmed |
+| Mistral 7B (LoRA) | Ten public datasets merged into about 1.04 million rows ([list and limits](research/DATA.md)) |
 
 ## Results so far
 
