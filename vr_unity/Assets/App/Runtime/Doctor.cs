@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Lumora {
@@ -12,7 +13,7 @@ public class Doctor : MonoBehaviour {
   public Transform Looking; // who she looks at
   public bool Listening, Thinking;
   public float Acting = -1; // for films: how open her mouth is, 0 to 1
-  public bool Speaking => voice.isPlaying || Acting >= 0;
+  public bool Speaking => Acting < 0 ? voice.isPlaying : Acting > 0;
   public float Level { get; private set; }
 
   readonly Dictionary<string, List<(SkinnedMeshRenderer, int)>> shapes = new();
@@ -21,6 +22,8 @@ public class Doctor : MonoBehaviour {
   float blink, untilBlink = 2, untilGesture = 1, untilGlance = 3, look = 1;
   Vector3 glance, gaze;
   Transform neck, head, leftEye, rightEye;
+  // The gestures were recorded with small mouth movements; only her voice may move these
+  readonly List<(Transform bone, Vector3 at, Quaternion turn, Vector3 size)> still = new();
   Vector3 neckAhead, headAhead, leftAhead, rightAhead;
 
   void Awake() {
@@ -41,6 +44,9 @@ public class Doctor : MonoBehaviour {
       ahead = Vector3.forward;
       return null;
     }
+    foreach (var t in body.GetComponentsInChildren<Transform>())
+      if (t.name.StartsWith("Bip01 ") && new[] { "Jaw", "Lip", "Mouth", "Tongue", "Caninus", "Masseter", "Cheek" }.Any(part => t.name.IndexOf(part, System.StringComparison.OrdinalIgnoreCase) >= 0))
+        still.Add((t, t.localPosition, t.localRotation, t.localScale));
     neck = Bone("Bip01 Neck", out neckAhead);
     head = Bone("Bip01 Head", out headAhead);
     leftEye = Bone("Bip01 LEye", out leftAhead);
@@ -143,6 +149,7 @@ public class Doctor : MonoBehaviour {
 
   // After the animation: neck a little, head most of the way, eyes the rest
   void LateUpdate() {
+    foreach (var (bone, at, turn, size) in still) { bone.localPosition = at; bone.localRotation = turn; bone.localScale = size; }
     look = Mathf.MoveTowards(look, Thinking ? 0.45f : 1, Time.deltaTime);
     Aim(neck, neckAhead, 0.25f, 14);
     Aim(head, headAhead, 0.70f, 24);

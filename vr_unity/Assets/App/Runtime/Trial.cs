@@ -100,14 +100,17 @@ public class Trial : MonoBehaviour {
     // The doctor: she greets you, then listens
     var mouth = lips == null ? new float[0] : File.ReadAllLines(lips).Select(l => float.Parse(l, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
     visit.Film(null, 0);
+    visit.doctor.Hush(); // her welcome would move her lips under the film
+    visit.doctor.Acting = 0;
     yield return new WaitForSeconds(2);
     yield return Roll("room", 360, (i, k) => {
-      int at = i - 12;
-      visit.doctor.Acting = at >= 0 && at < mouth.Length ? mouth[at] : -1;
-      visit.doctor.Listening = at > mouth.Length + 6;
+      // One value a frame for the whole shot; she listens through any second of silence
+      visit.doctor.Acting = i < mouth.Length ? mouth[i] : 0;
+      visit.doctor.Listening = i > 60 && mouth.Skip(i).Take(30).All(m => m == 0);
       Eye(Mathf.Lerp(0.55f, 0, Ease(k)), 0.02f, Mathf.Lerp(-0.55f, 0.62f, Ease(k)), Mathf.Lerp(-9, 0, Ease(k)), 0);
     });
     visit.doctor.Acting = -1;
+    if (Environment.GetCommandLineArgs().Contains("-room")) yield break;
 
     // Night on the shore, before anything has begun
     visit.Preview("VR_RELAXATION_001", 0);
