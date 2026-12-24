@@ -97,7 +97,7 @@ class LocalChat:
     def is_running(self) -> bool:
         return self.process is not None and self.process.poll() is None
 
-    def start(self, context_tokens: int, timeout: float = 180.0) -> None:
+    def start(self, context_tokens: int, timeout: float = 300.0) -> None:
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
             port = probe.getsockname()[1]

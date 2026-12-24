@@ -34,7 +34,7 @@ if (-not (Test-Page 'http://127.0.0.1:3000/')) {
   }
   $site = Start-Process 'npm.cmd' 'run start' -WorkingDirectory $web -WindowStyle Minimized -PassThru
 }
-Wait-Page 'http://127.0.0.1:8000/health' $ai 6 'Noor'
+Wait-Page 'http://127.0.0.1:8000/health' $ai 9 'Noor'
 Wait-Page 'http://127.0.0.1:3000/' $site 2 'The website'
 
 Write-Host '  Ready. Opening http://localhost:3000' -ForegroundColor Green

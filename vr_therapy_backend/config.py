@@ -138,7 +138,6 @@ class Settings(BaseSettings):
     # CORS Settings
     CORS_ORIGINS: List[str] = [
         "http://localhost:3000",
-        "https://therapy-dashboard-seven.vercel.app",
     ]
     CORS_CREDENTIALS: bool = True
     CORS_METHODS: list = ["*"]
@@ -157,7 +156,7 @@ class Settings(BaseSettings):
     WS_HEARTBEAT_INTERVAL: int = 30
     WS_MAX_CONNECTIONS: int = 100
 
-    # Shown when a user is at risk. Confirm these numbers before each deployment.
+    # Shown when a user is at risk. Confirm these numbers before anyone uses the app.
     CRISIS_RESOURCES: str = (
         "In Pakistan, call 1122 for emergency services, or the Rozan counselling "
         "helpline on 0304 111 1741. Elsewhere, call your local emergency number."

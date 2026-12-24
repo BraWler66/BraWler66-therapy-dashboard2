@@ -39,8 +39,6 @@ Browsers only allow VR on `localhost` or HTTPS:
       adb reverse tcp:3000 tcp:3000
       adb reverse tcp:8000 tcp:8000
 
-- **Deployed**: serve the dashboard and the backend over HTTPS.
-
 Speaking needs Whisper on the backend (see its LOCAL_AI.md). Without it, people in a headset choose
 from ready phrases, and people at a screen can type.
 
