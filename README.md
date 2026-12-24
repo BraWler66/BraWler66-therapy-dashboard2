@@ -9,12 +9,16 @@ what every AI model did.
 
 Lumora runs in a web browser, on Windows, and as an app built for Meta Quest 3.
 
-![Noor's room](docs/room.jpg)
+![Noor's room](docs/images/room.jpg)
 
 | The shore | The lake of stars | The forest stream |
 |---|---|---|
-| ![The shore](docs/shore.jpg) | ![The lake](docs/lake.jpg) | ![The forest](docs/forest.jpg) |
+| ![The shore](docs/images/shore.jpg) | ![The lake](docs/images/lake.jpg) | ![The forest](docs/images/forest.jpg) |
 | Breathe with the sea while the sun rises | Rest your eyes on one star | Put a hard thought on a leaf and let it go |
+
+| Noor recommends a place | Six questions when you return |
+|---|---|
+| ![Recommendation](docs/images/recommendation.jpg) | ![Questions](docs/images/questions.jpg) |
 
 > Lumora is a student research prototype. It is not a medical device, and Noor is not a doctor.
 > If you are in danger, call your local emergency number (1122 in Pakistan).
@@ -74,6 +78,8 @@ a headset.
 | [`therapy-dashboard`](therapy-dashboard) | The website and admin area (Next.js) |
 | [`vr_therapy_backend`](vr_therapy_backend) | The models, sessions, safety checks and reports (FastAPI, SQLite) |
 | [`research`](research) | Training and evaluation of the emotion model |
+| [`marketing`](marketing) | Cover, launch post and how the video is made |
+| [`docs/images`](docs/images) | Pictures of the game |
 
 ## Run it
 
@@ -102,7 +108,4 @@ tests: `python -m pytest tests` in `vr_therapy_backend`.
 Made by Babar Ali and team as a final year project, BS Artificial Intelligence, Bahria University
 Islamabad.
 
-- Doctor and her movements: Microsoft Rocketbox Avatar Library (MIT)
-- Furniture, plants, rocks and textures: Poly Haven (CC0)
-- Game typeface: Hanken Grotesk (SIL Open Font License)
-- Emotion training data: EmpatheticDialogues (CC BY-NC 4.0, non-commercial use only)
+Models, textures, fonts and data made by others are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

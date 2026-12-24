@@ -2,6 +2,7 @@
 # Models are mounted, not copied. From the project folder:
 #   docker run --gpus all -p 8000:8000 --env-file vr_therapy_backend/.env \
 #     -v "$PWD/Chat_bot (Mistralai):/app/Chat_bot (Mistralai):ro" \
+#     -v "$PWD/Emotion Reader (RoBERTa):/app/Emotion Reader (RoBERTa):ro" \
 #     -v "$PWD/Auto Tagger (Bert):/app/Auto Tagger (Bert):ro" \
 #     -v "$PWD/AI Analyzer (T5):/app/AI Analyzer (T5):ro" \
 #     -v "$PWD/Text CNN (custom):/app/Text CNN (custom):ro" \

@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Any;src:url(DISPLAY);font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Han;src:url(BODY);font-weight:100 900}
+:root{--ink:#eef3ec;--soft:#b4c5be;--tide:#86e4d6;--ember:#ff9270}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#030b0b;color:var(--ink);font:500 34px/1.35 Han}
+.s,.s>img,canvas{position:absolute;inset:0;width:1080px;height:1920px}.s{overflow:hidden;visibility:hidden}
+.say{position:absolute;font:600 92px/1.04 Any;font-stretch:88%;letter-spacing:-.01em;text-shadow:0 2px 40px #0009}
+.w{display:inline-block;white-space:pre}
+.shade{position:absolute;inset:0}
+.glass{position:absolute;background:#061817c4;border:1px solid #eef3ec2b;border-radius:34px;backdrop-filter:blur(22px)}
+.name{font:600 56px/1 Any;font-stretch:92%}.job{color:var(--soft);font-size:28px;margin-top:12px}.got{font-size:33px;line-height:1.25;font-weight:600;margin-top:26px;color:var(--tide)}
+#logo{position:absolute;left:0;width:1080px;text-align:center;font:600 188px/1 Any;text-shadow:0 10px 90px #000a}
+</style>
+<div class="s" id="night"><img><div class="shade" style="background:linear-gradient(#0000 45%,#020a0ae8 88%)"></div>
+ <div class="say" id="hey" style="left:0;width:1080px;text-align:center;top:1080px;font-size:140px">Hey there.</div>
+ <div id="logo" style="top:1000px">Lumora</div><div class="say" data-v="v1" data-from="5" data-br="11" id="sub" style="left:60px;width:960px;text-align:center;top:1230px;font-size:62px;line-height:1.2;font-stretch:92%"></div></div>
+<div class="s" id="room"><img><div class="shade" style="background:linear-gradient(#020a0a99,#0000 32%),linear-gradient(#0000 55%,#020a0ab0)"></div>
+ <div class="say" data-v="v2" data-br="2" style="left:80px;top:210px;width:920px;font-size:100px"></div>
+ <div class="glass" id="heard" style="left:80px;top:1130px;width:920px;padding:44px 48px"><canvas id="wave" width="640" height="110" style="position:static;width:820px;height:141px"></canvas><div id="words" style="font-size:56px;line-height:1.25;font-weight:600;margin-top:22px;min-height:150px"></div></div>
+ <div class="glass" id="bert" style="left:80px;top:1010px;width:920px;padding:40px 48px"><div class="job" style="margin:0">RoBERTa hears the feeling</div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="font:600 88px/1.1 Any">Anxious</span><span id="pc" style="font:600 64px/1 Any;color:var(--ember)"></span></div><div style="height:8px;border-radius:9px;background:#eef3ec26;margin-top:22px"><div id="bar" style="height:8px;border-radius:9px;background:var(--ember)"></div></div></div>
+ <div class="glass" id="t5" style="left:80px;top:1320px;width:920px;padding:40px 48px"><div class="job" style="margin:0">T5 finds what is underneath</div><div style="font:600 52px/1.14 Any;font-stretch:90%;margin-top:14px;color:var(--tide)">Anxiety and unfinished tasks leading to anxiety</div></div></div>
+<div class="s place" id="shore"><img><div class="shade"></div><div class="say" data-v="v4" data-br="4"></div></div>
+<div class="s place" id="lake"><img><div class="shade"></div><div class="say" data-v="v5" data-br="3,6"></div></div>
+<div class="s place" id="forest"><img><div class="shade"></div><div class="say" data-v="v6" data-br="4,8"></div></div>
+<div class="s" id="minds" style="background:radial-gradient(1300px 800px at 72% 20%,#3a1c17 0,#0000 70%),radial-gradient(1400px 900px at 20% 90%,#0c3b38 0,#0000 70%),#040f0f"><canvas id="net" width="1080" height="1920"></canvas>
+ <div class="say" id="not1" style="left:0;width:1080px;text-align:center;top:900px;font-size:140px">Not one AI.</div><div class="say" id="six" style="left:0;width:1080px;text-align:center;top:760px;font-size:380px">Six</div>
+ <div class="say" id="head" style="left:62px;top:170px;font-size:84px">Six models.<br>One conversation.</div><div id="cards"></div>
+ <div id="foot" style="position:absolute;left:62px;width:960px;top:1700px;color:var(--soft);font-size:28px">Quotes and results come from one test session, running on a single PC.</div></div>
+<div class="s" id="score" style="background:radial-gradient(1300px 900px at 75% 45%,#4a2417 0,#0000 70%),radial-gradient(1400px 900px at 10% 90%,#0c3b38 0,#0000 70%),#050f0f">
+ <div class="say" style="left:80px;top:170px;font-size:84px">Six questions.</div><div id="qs"></div><canvas id="ring" width="1080" height="1920"></canvas>
+ <div id="num" style="position:absolute;left:200px;width:680px;top:475px;text-align:center;font:600 240px/1 Any"></div><div id="of" style="position:absolute;left:200px;width:680px;top:722px;text-align:center;font-size:38px;color:var(--soft)">out of 100</div>
+ <div style="position:absolute;left:80px;width:920px;top:1690px;color:var(--soft);font-size:30px">Example answers from one test session. Not a clinical measure.</div></div>
+<div class="s" id="end"><img><img><div class="shade" style="background:linear-gradient(#2a120840,#1a100c59 45%,#04100fd9 78%)"></div><div id="logo2" style="position:absolute;left:0;width:1080px;text-align:center;top:560px;font:600 188px/1 Any;text-shadow:0 6px 60px #3a1408b0">Lumora</div>
+ <div class="say" id="tag" style="left:0;width:1080px;text-align:center;top:790px;font-size:78px">Light, from within.</div>
+ <div id="cred" style="position:absolute;left:80px;width:920px;top:1130px;text-align:center;font-size:40px;line-height:1.5"><b>Babar Ali and team</b><br>Final year project, BS Artificial Intelligence<br>Bahria University Islamabad<div style="color:var(--soft);font-size:27px;margin-top:22px">Research prototype. Not a medical device.</div></div></div>
+<div id="flash" style="position:absolute;inset:0;background:#ffe2c4;opacity:0"></div>
+<script>
+const $=q=>document.querySelector(q),V=VOICE,W=WORDS,WAVE=ENVELOPE;
+const cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,k)=>a+(b-a)*k,out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)};
+const up=(t,a,d=.7)=>out((t-a)/d);
+const show=(e,k,y=30)=>{e.style.opacity=k;e.style.transform=`translateY(${(1-k)*y}px)`;e.style.filter=k<1?`blur(${(1-k)*12}px)`:'none'};
+// Whisper spells some names by ear, so the words shown are the script's own
+const TEXT={v1:"Hey there. Meet Lu mora: an AI you can talk to, that takes you somewhere calm.",v2:"I'm Noor. Tell me what's on your mind.",v4:"Breathe with the sea, while the sun comes up.",v5:"Rest your eyes on one star, under a whole galaxy.",v6:"Or lay a heavy thought on a leaf, and let it go."};
+for(const e of document.querySelectorAll('[data-v]')){const v=e.dataset.v,ws=TEXT[v].split(' ');if(ws.length!=W[v].length)throw v+ws.length+' '+W[v].length;
+ e.spans=[];ws.forEach((w,i)=>{if(i<(+e.dataset.from||0))return;const s=document.createElement('span');s.className='w';s.textContent=w+' ';s.at=V[v]+W[v][i][1]-.08;e.append(s);e.spans.push(s);if((e.dataset.br||'').split(',').includes(String(i+1)))e.append(document.createElement('br'))})}
+document.querySelectorAll('.place .say').forEach(e=>e.style.cssText+='left:70px;top:190px;width:970px;font-size:84px');
+document.querySelectorAll('.place .shade').forEach(e=>e.style.background='linear-gradient(#020a0ab8 0,#020a0a80 24%,#0000 42%)');
+const hw="I feel anxious all the time, and I cannot switch my mind off.".split(' ').map((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w+' ';s.at=V.user0+W.user0[i][1];$('#words').append(s);return s});
+const at=[[285,570],[795,570],[795,1015],[285,1015],[285,1460],[795,1460]],on=PINGS;
+const C=[['Whisper','Turns speech into text','“I feel anxious all the time and I cannot switch my mind off.”'],['RoBERTa','Emotion, fine-tuned on 32 feelings','anxious, 73% sure'],['Mistral 7B','Conversation, fine-tuned with LoRA','“It sounds like a lot of pressure on yourself!”'],['T5','Analysis, fine-tuned','Anxiety and unfinished tasks leading to anxiety'],['Kokoro','Turns text into speech','The voice you are hearing now'],['TextCNN','Scoring, custom-trained','For answers in your own words']].map((c,i)=>{const e=document.createElement('div');e.className='glass';e.style.cssText+=`left:${at[i][0]-227}px;top:${at[i][1]-197}px;width:454px;height:394px;padding:38px 36px`;e.innerHTML=`<div class=name>${c[0]}</div><div class=job>${c[1]}</div><div class=got>${c[2]}</div>`;$('#cards').append(e);return e});
+const Q=ANSWERS.map((a,i)=>{const e=document.createElement('div');e.style.cssText=`position:absolute;left:80px;top:${1010+i*110}px;width:920px;border-bottom:1px solid #eef3ec2b;height:104px;display:flex;justify-content:space-between;align-items:center;gap:30px`;e.innerHTML=`<span><span style="color:var(--soft);font-size:27px">${a[0]}</span><br><b style="font-size:35px">${a[1]}</b></span><b style="font:600 46px Any;color:var(--tide)">${a[2]}</b>`;$('#qs').append(e);return e});
+const pad=n=>String(n).padStart(4,'0');
+async function frame(img,shot,n){const s=`../tall/${shot}/${pad(n)}.jpg`;if(img.at!==s){img.at=s;img.src=s;await img.decode()}}
+const S=[['night',0,5.6,0,1],['room',5.6,16.1,0,1],['shore',16.1,20.8,60,1.6],['lake',20.8,25.2,60,1],['forest',25.2,30.8,10,1],['minds',30.8,44.9],['score',44.9,49.4],['end',49.4,99]];
+function path(){const p=new Path2D;at.forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));return p}
+const pth=path(),svg=document.createElementNS('http://www.w3.org/2000/svg','path');svg.setAttribute('d','M'+at.map(q=>q.join(' ')).join('L'));const LEN=svg.getTotalLength(),stops=[0,510,955,1465,1910,2420];
+window.render=async t=>{
+ for(const [id,a,b,f0,sp] of S){const e=$('#'+id),v=t>=a-(id=='night'||id=='minds'?0:.35)&&t<b;e.style.visibility=v?'visible':'hidden';if(!v)continue;
+  const k=id=='night'?1:io((t-a+.35)/.5);e.style.opacity=k;e.style.clipPath='none';
+  if(f0!==undefined){const n=Math.max(0,Math.min({night:199,room:359,shore:419,lake:329,forest:359}[id],Math.round(f0+(t-a)*30*sp)));const im=e.querySelector('img');await frame(im,id,n);im.style.transformOrigin=id=='forest'?'47% 62%':'50% 50%';im.style.transform=`scale(${1.02+(id=='forest'?.6*io((t-a-1.1)/1.6):.05*(t-a)/(b-a))})`}}
+ for(const e of document.querySelectorAll('[data-v]')) for(const s of e.spans) show(s,up(t,s.at,.45),26);
+ // Opening
+ if(t<5.7){$('#night img').style.opacity=io(t/1.6);show($('#hey'),up(t,.5,.5)*(1-io((t-1.12)/.25)));const k=up(t,1.36,1.5),L=$('#logo');L.style.opacity=io((t-1.36)/.35);L.style.fontStretch=mix(50,132,k)+'%';L.style.letterSpacing=mix(-.06,.0,k)+'em';L.style.filter=`blur(${(1-k)*14}px)`}
+ // The doctor's room
+ if(t>5&&t<16.3){const v2=$('#room .say');v2.style.opacity=1-io((t-8.0)/.3);
+  const h=up(t,8.15,.6)*(1-io((t-13)/.3));show($('#heard'),h,50);hw.forEach(s=>show(s,up(t,s.at+.12,.3),10));
+  const g=$('#wave').getContext('2d');g.clearRect(0,0,640,110);for(let i=0;i<64;i++){const j=Math.round((t-V.user0)*30)-63+i,v=Math.max(.03,WAVE[j]||0);g.fillStyle=`rgba(134,228,214,${.25+.75*i/63})`;g.beginPath();g.roundRect(i*10,55-v*52,5,v*104,3);g.fill()}
+  show($('#bert'),up(t,13.35),50);const b=io((t-13.5)/.9);$('#pc').textContent=Math.round(73*b)+'%';$('#bar').style.width=73*b+'%';show($('#t5'),up(t,14.35),50)}
+ // Six models
+ if(t>30.4&&t<45){const g=$('#net').getContext('2d');g.clearRect(0,0,1080,1920);
+  show($('#not1'),up(t,31.85,.5)*(1-io((t-32.85)/.3)));const s=$('#six'),k=up(t,33.12,.9);s.style.opacity=io((t-33.12)/.15)*(1-io((t-34.35)/.35));s.style.fontStretch=mix(50,140,k)+'%';s.style.filter=`blur(${io((t-34.35)/.35)*20}px)`;
+  const fly=io((t-34.3)/.8);
+  let far=0;for(let i=0;i<6;i++)if(t>=on[i]-.55&&i)far=mix(stops[i-1],stops[i],io((t-on[i]+.55)/.6));
+  if(t>34.9){g.lineWidth=3;g.strokeStyle='#eef3ec1c';g.stroke(pth);g.save();g.setLineDash([far,9999]);g.shadowColor='#86e4d6';g.shadowBlur=26;g.lineWidth=6;g.strokeStyle='#86e4d6';g.stroke(pth);g.restore();for(let j=0;j<4;j++){const d=((t-34.9)*420+j*LEN/4)%LEN;if(d<far){const q=svg.getPointAtLength(d);g.fillStyle='#fff';g.shadowColor='#86e4d6';g.shadowBlur=34;g.beginPath();g.arc(q.x,q.y,9,0,7);g.fill();g.shadowBlur=0}}for(const p of at)g.clearRect(p[0]-227,p[1]-197,454,394)}
+  if(t<33.12){const k=io((t-30.7)/.5),y=780+10*Math.sin(t*2.6);g.fillStyle='#ffd9c4';g.shadowColor='#ff9270';g.shadowBlur=90;g.globalAlpha=k;g.beginPath();g.arc(540,y,26+5*Math.sin(t*2.6),0,7);g.fill();g.globalAlpha=1;g.shadowBlur=0}
+  if(t>=33.12)at.forEach((p,i)=>{const a=i*Math.PI/3+t*.9,r=out((t-33.12)/.7)*430,x=mix(540+Math.cos(a)*r*1.02,p[0],fly),y=mix(780+170*out((t-33.12)/.7)+Math.sin(a)*r*1.05,p[1],fly);g.fillStyle=i%2?'#86e4d6':'#ff9270';g.shadowColor=g.fillStyle;g.shadowBlur=50;g.globalAlpha=1-io((t-34.95)/.3);g.beginPath();g.arc(x,y,17,0,7);g.fill();g.globalAlpha=1;g.shadowBlur=0});
+  show($('#head'),up(t,34.9));$('#foot').style.opacity=up(t,35.6);
+  C.forEach((e,i)=>{const a=up(t,34.75+i*.05,.6),o=io((t-on[i]+.05)/.3),dim=i<5&&t>on[i+1]?.72:1;e.style.opacity=a*mix(.34,dim,o);e.style.transform=`scale(${mix(.9,1,a)+.035*o*(dim==1)})`;e.style.borderColor=o&&dim==1?'#86e4d6':'#eef3ec2b';e.style.boxShadow=o&&dim==1?'0 0 70px #86e4d638':'none';e.querySelector('.got').style.opacity=o});
+  const m=$('#minds');m.style.transform=`scale(${t<34.9?1:1+.035*(t-34.9)/10})`;m.style.backgroundSize='106% 106%';m.style.backgroundPosition=`${50+45*Math.sin(t*.7)}% ${50+45*Math.cos(t*.6)}%`}
+ // The score
+ if(t>44.4&&t<49.6){Q.forEach((e,i)=>show(e,up(t,44.75+i*.13,.5),24));const k=1-Math.pow(1-cl((t-45.3)/1.7),3),g=$('#ring').getContext('2d');g.clearRect(0,0,1080,1920);g.lineCap='round';g.lineWidth=20;g.strokeStyle='#eef3ec1f';g.beginPath();g.arc(540,620,300,0,7);g.stroke();const c=g.createLinearGradient(240,920,840,320);c.addColorStop(0,'#86e4d6');c.addColorStop(1,'#ff9270');g.strokeStyle=c;g.shadowColor='#ff927088';g.shadowBlur=50;g.beginPath();g.arc(540,620,300,-Math.PI/2,-Math.PI/2+2*Math.PI*.8375*k+.001);g.stroke();g.shadowBlur=0;$('#num').textContent=Math.round(83.75*k);$('#score').style.transform=`scale(${1+.04*(t-44.6)/5})`;$('#ring').style.filter=`brightness(${1+.14*Math.sin((t-47)*3)*io((t-47)/.5)})`}
+ // Home
+ if(t>=49){const [a,b]=document.querySelectorAll('#end img'),x=Math.min(148.999,Math.max(0,(t-49.05)*20)),n=Math.floor(x);await frame(a,'palms',n);await frame(b,'palms',n+1);b.style.opacity=x-n;
+  const k=up(t,49.9,1.6),L=$('#logo2');L.style.opacity=io((t-49.9)/.35);L.style.fontStretch=mix(50,132,k)+'%';L.style.filter=`blur(${(1-k)*14}px)`;show($('#tag'),up(t,50.75,.8));show($('#cred'),up(t,51.9,.9))}
+ let f=0;for(const c of [16.1])f=Math.max(f,t<c?io((t-c+.3)/.3)*.75:1-(t-c)/.7);$('#flash').style.opacity=Math.max(0,f*.75);
+ document.body.style.filter=t>55.6?`brightness(${1-io((t-55.6)/.9)})`:'none';
+}
+</script>

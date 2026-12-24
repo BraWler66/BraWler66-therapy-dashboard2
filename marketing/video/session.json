@@ -1,0 +1,259 @@
+{
+ "talk": [
+  [
+   "I feel anxious all the time and I cannot switch my mind off.",
+   "Hello! Anxiety is very common and can be managed through a variety of tools. Have you tried using calming visualizations?"
+  ],
+  [
+   "It started when my final year began. There is always one more thing to finish.",
+   "Do you have any hobbies that give you joy or peace?"
+  ],
+  [
+   "At night I lie awake, thinking about everything I have not done.",
+   "It sounds like a lot of pressure on yourself! What would happen if you let some things go unfinished?"
+  ],
+  [
+   "I just want to feel calm again.",
+   "Have you tried meditation or yoga?"
+  ]
+ ],
+ "tags": {
+  "session_id": "SESSION_889CB394870C4D14",
+  "tagged_messages": 4,
+  "tagged_conversation": [
+   {
+    "role": "user",
+    "content": "I feel anxious all the time and I cannot switch my mind off.",
+    "timestamp": "2026-12-24T03:09:19.167827",
+    "tags": [
+     "anxious"
+    ],
+    "tag_confidence": 0.727
+   },
+   {
+    "role": "user",
+    "content": "It started when my final year began. There is always one more thing to finish.",
+    "timestamp": "2026-12-24T03:09:33.954282",
+    "tags": [],
+    "tag_confidence": 0.617
+   },
+   {
+    "role": "user",
+    "content": "At night I lie awake, thinking about everything I have not done.",
+    "timestamp": "2026-12-24T03:09:41.116645",
+    "tags": [
+     "shame"
+    ],
+    "tag_confidence": 0.639
+   },
+   {
+    "role": "user",
+    "content": "I just want to feel calm again.",
+    "timestamp": "2026-12-24T03:09:47.160952",
+    "tags": [],
+    "tag_confidence": 0.895
+   }
+  ]
+ },
+ "analysis": {
+  "session_id": "SESSION_889CB394870C4D14",
+  "analysis": {
+   "underlying_cause": "Anxiety and unfinished tasks leading to anxiety",
+   "conversation_summary": "Discussion about anxiety, uncompleted tasks, and coping strategies, with a focus on mindfulness and relaxation.",
+   "aggregated_therapy_tags": [
+    "anxious",
+    "shame"
+   ],
+   "fallback": false,
+   "xai_summary": "Main concern identified: Anxiety and unfinished tasks leading to anxiety. \"anxious\" was detected with 73% confidence because you said: \"I feel anxious all the time and I cannot switch my mind off.\". \"shame\" was detected with 64% confidence because you said: \"At night I lie awake, thinking about everything I have not done.\". This is an automated summary to support reflection, not a diagnosis.",
+   "timestamp": "2026-12-24T03:09:51.575693"
+  }
+ },
+ "offer": {
+  "session_id": "SESSION_889CB394870C4D14",
+  "simulation_available": true,
+  "crisis": false,
+  "simulation_type": "Relaxation and Stress Relief",
+  "requested_simulation": "Relaxation and Stress Relief",
+  "available_simulation": "Relaxation and Stress Relief",
+  "intensity": "mild",
+  "simulation_code": "VR_RELAXATION_001",
+  "simulation_name": "Relaxation and Stress Relief",
+  "reason": "Chosen for relaxation and grounding, based on: anxious, anxi.",
+  "message": "Simulation ready. Say 'OK' to start the VR experience."
+ },
+ "answers": [
+  [
+   "How would you rate your overall experience with the session?",
+   "It was good, I felt comfortable"
+  ],
+  [
+   "How do you feel about your health after the session?",
+   "I feel a little better"
+  ],
+  [
+   "Did the immersive session help improve your mental state?",
+   "Yes, my mind feels much calmer"
+  ],
+  [
+   "How well do you feel you can handle challenges now?",
+   "I can handle most of them"
+  ],
+  [
+   "What emotions or feelings do you associate with your experience?",
+   "Calm"
+  ],
+  [
+   "Do you feel any aspects of the session did not meet your expectations?",
+   "No, everything was good"
+  ]
+ ],
+ "result": {
+  "session_id": "SESSION_889CB394870C4D14",
+  "final_score": 83.75,
+  "improvement_score": 0.8375,
+  "outcome": "relieved_calm",
+  "recommendation": "Session was highly effective. User achieved relief and calmness.",
+  "detailed_scores": [
+   {
+    "question": "1",
+    "answer": "It was good, I felt comfortable",
+    "score": 7.5
+   },
+   {
+    "question": "2",
+    "answer": "I feel a little better",
+    "score": 7.5
+   },
+   {
+    "question": "3",
+    "answer": "Yes, my mind feels much calmer",
+    "score": 10.0
+   },
+   {
+    "question": "4",
+    "answer": "I can handle most of them",
+    "score": 7.5
+   },
+   {
+    "question": "5",
+    "answer": "Calm",
+    "score": 7.5
+   },
+   {
+    "question": "6",
+    "answer": "No, everything was good",
+    "score": 10.0
+   }
+  ],
+  "weights_applied": {
+   "1": 0.2,
+   "2": 0.15,
+   "3": 0.25,
+   "4": 0.2,
+   "5": 0.1,
+   "6": 0.1
+  }
+ },
+ "minds": {
+  "session_id": "SESSION_889CB394870C4D14",
+  "models": [
+   {
+    "step": "ears",
+    "title": "Speech recognition",
+    "model": "Whisper",
+    "role": "Turns your voice into words",
+    "calls": 4,
+    "failures": 0,
+    "average_ms": 3809.7,
+    "engine": "this computer",
+    "result": "7 words",
+    "confidence": 0
+   },
+   {
+    "step": "emotion",
+    "title": "Emotion",
+    "model": "RoBERTa, 32 feelings",
+    "role": "Names the feeling in each message",
+    "calls": 8,
+    "failures": 0,
+    "average_ms": 221.9,
+    "engine": "this computer",
+    "result": "not sure",
+    "confidence": 0.895
+   },
+   {
+    "step": "talk",
+    "title": "Conversation",
+    "model": "Mistral 7B, fine-tuned",
+    "role": "Writes the reply",
+    "calls": 4,
+    "failures": 0,
+    "average_ms": 1343.9,
+    "engine": "this computer",
+    "result": "6 words",
+    "confidence": 0
+   },
+   {
+    "step": "refine",
+    "title": "Refinement",
+    "model": "DeepSeek",
+    "role": "Makes the reply gentler",
+    "calls": 0,
+    "failures": 0,
+    "average_ms": 0,
+    "engine": "",
+    "result": "",
+    "confidence": 0
+   },
+   {
+    "step": "voice",
+    "title": "Voice",
+    "model": "Neural speech",
+    "role": "Speaks the reply",
+    "calls": 4,
+    "failures": 0,
+    "average_ms": 3260.0,
+    "engine": "this computer",
+    "result": "18 KB of speech",
+    "confidence": 0
+   },
+   {
+    "step": "analysis",
+    "title": "Understanding",
+    "model": "T5-large, fine-tuned",
+    "role": "Finds what is underneath",
+    "calls": 1,
+    "failures": 0,
+    "average_ms": 3272.4,
+    "engine": "this computer",
+    "result": "2 themes",
+    "confidence": 0
+   },
+   {
+    "step": "choice",
+    "title": "Recommendation",
+    "model": "DeepSeek or rules",
+    "role": "Chooses where to take you",
+    "calls": 1,
+    "failures": 0,
+    "average_ms": 0.0,
+    "engine": "written rules",
+    "result": "Relaxation and Stress Relief",
+    "confidence": 0
+   },
+   {
+    "step": "score",
+    "title": "Progress score",
+    "model": "TextCNN or fixed scale",
+    "role": "Scores your answers",
+    "calls": 1,
+    "failures": 0,
+    "average_ms": 0.3,
+    "engine": "written rules",
+    "result": "84 of 100",
+    "confidence": 0
+   }
+  ]
+ }
+}
