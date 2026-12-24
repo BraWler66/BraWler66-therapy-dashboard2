@@ -11,7 +11,7 @@ import { ago, count, readable } from '@/lib/utils';
 const SERVICES: Record<string, [string, string]> = {
   database: ['Memory', 'Nothing can be saved'],
   mistral: ['Conversation model', 'Replies use a simpler fallback'],
-  bert_tagger: ['Emotion reader', 'Messages are not tagged'],
+  emotion_reader: ['Emotion reader', 'Messages are not tagged'],
   t5_analyzer: ['Cause finder', 'Reports use a basic summary'],
   cnn_scoring: ['Improvement score', 'VR questionnaires are not scored'],
   deepseek_api: ['Reply refinement', 'Replies are not polished'],

@@ -32,6 +32,28 @@ Windows, build for Quest. Changes made by hand to generated files are lost.
 | `Assets/App/Editor` | Builds the project, room and apps |
 | `Assets/ThirdParty` | Models and textures made by others |
 
+### The code, file by file
+
+All in `Assets/App/Runtime`. Start with `Visit.cs`: it runs the whole session.
+
+| File | What it does |
+|---|---|
+| `Visit.cs` | One whole session, from the welcome to the score |
+| `Doctor.cs` | Noor: her voice, lips, eyes and movements |
+| `Ears.cs` | Listens through the microphone until a thought is finished |
+| `Server.cs` | Talks to the backend |
+| `Board.cs` | Panels, buttons and text |
+| `Minds.cs` | The view at the end that shows what each AI model did |
+| `Rig.cs` | The visitor: head, hands, controllers or mouse |
+| `Shore.cs`, `Lake.cs`, `Forest.cs` | The three places and their exercises |
+| `World.cs`, `Shapes.cs` | Light and time shared by all places, and the generated landscapes |
+| `Ambience.cs` | Sea, wind, birds and music, all made by code |
+| `Browser.cs` | What only the browser version needs |
+| `Trial.cs` | Self-tests, pictures and filming |
+
+`Assets/App/Editor/Setup.cs` builds the project, the room and the apps. `Manifest.cs` sets the
+headset's permissions.
+
 ## Credits
 
 - Doctor and her movements: Microsoft Rocketbox Avatar Library, MIT licence

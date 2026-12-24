@@ -58,7 +58,7 @@ def web_user(client, admin):
 def fake_ai(monkeypatch):
     """Stand-ins for the services that need a large GPU or an API key."""
     import main
-    from services import elevenlabs_service, mistral_service, whisper_service
+    from ai import elevenlabs_service, mistral_service, whisper_service
 
     main._spoken.clear()
 

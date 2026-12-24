@@ -41,7 +41,7 @@ Browsers only allow VR on `localhost` or HTTPS:
 
 - **Deployed**: serve the dashboard and the backend over HTTPS.
 
-Speaking needs the OpenAI key on the backend. Without it, people in a headset choose
+Speaking needs Whisper on the backend (see its LOCAL_AI.md). Without it, people in a headset choose
 from ready phrases, and people at a screen can type.
 
 ## Where things are

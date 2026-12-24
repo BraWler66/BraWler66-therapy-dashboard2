@@ -11,12 +11,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import HTTPException, UploadFile
 
-import safety
-import model_trace as trace
+from session import safety
+from session import model_trace as trace
 from config import settings
-from database import db_manager
-from services import (
-    ServiceUnavailable, SYSTEM_PROMPT, bert_tagger_service, deepseek_service,
+from storage.database import db_manager
+from ai import (
+    SYSTEM_PROMPT, emotion_service, deepseek_service,
     mistral_service, t5_analyzer_service, whisper_service
 )
 
@@ -182,7 +182,7 @@ async def _tag_text(text: str) -> Tuple[List[str], Optional[float]]:
     """Return (tags, confidence). Tagging problems never stop a session."""
     try:
         tag, confidence = await trace.run(
-            "emotion", trace.LOCAL, bert_tagger_service.tag_with_confidence(text),
+            "emotion", trace.LOCAL, emotion_service.tag_with_confidence(text),
             lambda found: (found[0] or "not sure", round(found[1], 3)),
         )
     except Exception as e:

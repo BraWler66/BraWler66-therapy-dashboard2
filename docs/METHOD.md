@@ -1,20 +1,21 @@
 # How Lumora works, step by step
 
-This page describes the system precisely enough to be cited or rebuilt. Each step names the file that does it.
+This page describes the system precisely enough to be cited or rebuilt. Each step names the file that does it,
+inside `vr_therapy_backend` unless it says otherwise.
 
 ## A session
 
 | Step | What happens | Where |
 |---|---|---|
-| 1. Speak | Whisper small.en turns speech into text on the same PC | `local_ai.py` |
-| 2. Safety check | Fixed patterns look for suicide, self-harm, harm to others and immediate danger. On a match, a written safety message replaces the reply | `safety.py` |
-| 3. Name the feeling | RoBERTa reads the message and names one of 32 feelings, one of 8 groups, or nothing | `services.py` |
-| 4. Reply | Mistral 7B Instruct v0.2 with a LoRA adapter writes the reply (up to 90 tokens, temperature 0.7), and Kokoro speaks it | `services.py`, `local_ai.py` |
-| 5. Understand | At the end of the talk, T5-large writes the underlying cause and a summary | `services.py` |
-| 6. Choose a place | Written rules combine the cause, the summary, the feelings and the person's own words | `simulations.py` |
+| 1. Speak | Whisper small.en turns speech into text on the same PC | `ai/speech.py` |
+| 2. Safety check | Fixed patterns look for suicide, self-harm, harm to others and immediate danger. On a match, a written safety message replaces the reply | `session/safety.py` |
+| 3. Name the feeling | RoBERTa reads the message and names one of 32 feelings, one of 8 groups, or nothing | `ai/emotion.py` |
+| 4. Reply | Mistral 7B Instruct v0.2 with a LoRA adapter writes the reply (up to 90 tokens, temperature 0.7), and Kokoro speaks it | `ai/conversation.py`, `ai/speech.py` |
+| 5. Understand | At the end of the talk, T5-large writes the underlying cause and a summary | `ai/analyzer.py` |
+| 6. Choose a place | Written rules combine the cause, the summary, the feelings and the person's own words | `session/simulations.py` |
 | 7. Exercise | A guided exercise with written guidance: breathing, a resting gaze, or placing a thought on a leaf | `vr_unity` |
-| 8. Six questions | Ready-made answers have fixed points (10, 7.5, 5 and so on). Answers in the person's own words are scored by TextCNN | `main.py` |
-| 9. Report | The score, the reasons and each model's part are shown and saved | `reports.py`, `model_trace.py` |
+| 8. Six questions | Ready-made answers have fixed points (10, 7.5, 5 and so on). Answers in the person's own words are scored by TextCNN | `config.py`, `ai/scorer.py` |
+| 9. Report | The score, the reasons and each model's part are shown and saved | `session/reports.py`, `session/model_trace.py` |
 
 An optional cloud key (DeepSeek) can polish replies and propose a place. No results in this
 repository used it.

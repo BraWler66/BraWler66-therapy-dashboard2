@@ -21,7 +21,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
-from auth_utils import generate_user_id, generate_visitor_id, hash_password, verify_password
+from common.auth import generate_user_id, generate_visitor_id, hash_password, verify_password
 from config import settings
 
 logger = logging.getLogger(__name__)

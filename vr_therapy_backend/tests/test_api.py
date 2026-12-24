@@ -2,7 +2,6 @@
 
 import uuid
 
-import pytest
 
 WEB = "/dashboard/api/v1/dashboard"
 AUDIO = {"audio": ("audio.wav", b"RIFFdata", "audio/wav")}
@@ -24,7 +23,7 @@ def vr_login(client, name="Ali Raza"):
 def test_health_reports_safe_mode(client):
     body = client.get("/health").json()
     assert body["status"] == "degraded"
-    assert body["models_loaded"] == {"mistral": False, "bert": True, "t5": True, "cnn": True}
+    assert body["models_loaded"] == {"mistral": False, "emotion": True, "t5": True, "cnn": True}
 
 
 def test_full_vr_session_as_unity_sends_it(client, fake_ai):
@@ -63,7 +62,7 @@ def test_full_vr_session_as_unity_sends_it(client, fake_ai):
 
 
 def test_headset_offers_places_the_web_version_lacks(client, web_user, monkeypatch):
-    from services import deepseek_service
+    from ai import deepseek_service
 
     async def choose(**_):
         return {"simulation_type": "Mindfulness and Focus Training", "intensity": "mild", "reasoning": "r"}
@@ -104,7 +103,7 @@ def test_models_at_work_are_recorded(client, fake_ai, admin):
 
 
 def test_repeated_lines_are_spoken_once(client, fake_ai, admin, monkeypatch):
-    from services import elevenlabs_service
+    from ai import elevenlabs_service
     made = []
 
     async def speak(text):
@@ -175,7 +174,7 @@ def test_silent_session_still_reaches_a_report(client):
 
 
 def test_t5_failure_uses_fallback(client, fake_ai, monkeypatch):
-    from services import t5_analyzer_service
+    from ai import t5_analyzer_service
 
     def broken(conversation):
         raise RuntimeError("CUDA out of memory")
@@ -203,7 +202,7 @@ def test_other_users_and_strangers_are_refused(client, admin):
     assert client.get(f"/api/v1/user/{user_id}/sessions", headers=other).status_code == 403
     assert client.post("/api/v1/analysis/analyze", json={"session_id": sid}, headers=other).status_code == 403
     assert client.get(f"/api/v1/session/{sid}", headers=admin).status_code == 200
-    for path in ("/logs/recent", "/health/detailed", "/api/v1/stats/overview", "/api/v1/test/pipeline/list"):
+    for path in ("/logs/recent", "/health/detailed", "/api/v1/stats/overview"):
         assert client.get(path).status_code in (401, 403), path
         assert client.get(path, headers=admin).status_code == 200, path
     assert client.post(f"{WEB}/admin/verify-code", json={"access_code": "VRAPP"}).status_code == 401

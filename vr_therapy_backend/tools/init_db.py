@@ -1,13 +1,11 @@
 """
-Database Initialization Script
 Fill the database with initial data and create test users
 """
 
 import asyncio
-from datetime import datetime
-from database import db_manager
+from storage.database import db_manager
 from config import settings
-from simulations import CATALOGUE
+from session.simulations import CATALOGUE
 
 
 async def init_database():
@@ -77,7 +75,7 @@ async def init_database():
         print("\n4. Verifying database setup...")
         stats = await db_manager.get_stats()
         
-        print(f"\n[OK] Database Statistics:")
+        print("\n[OK] Database Statistics:")
         print(f"  - Users: {stats.get('users_count', 0)}")
         print(f"  - Sessions: {stats.get('sessions_count', 0)}")
         print(f"  - Simulations: {stats.get('simulations_count', 0)}")
@@ -138,7 +136,7 @@ async def show_stats():
         
         stats = await db_manager.get_system_statistics()
         
-        print(f"\nSystem Overview:")
+        print("\nSystem Overview:")
         print(f"  Total Users: {stats.get('total_users', 0)}")
         print(f"  Total Sessions: {stats.get('total_sessions', 0)}")
         print(f"  Active Sessions: {stats.get('active_sessions', 0)}")
@@ -149,7 +147,7 @@ async def show_stats():
         recent_sessions = await db_manager.get_all_sessions(limit=5)
         
         if recent_sessions:
-            print(f"\nRecent Sessions:")
+            print("\nRecent Sessions:")
             print("-" * 80)
             for session in recent_sessions:
                 print(f"  {session['session_id'][:8]}... | {session['user_name']:<20} | {session['status']}")

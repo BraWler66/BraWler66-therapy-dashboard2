@@ -26,11 +26,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from sqlalchemy.exc import SQLAlchemyError
 
-import pipeline
-import safety
-import simulations
-import model_trace as trace
-from auth_utils import (
+from session import pipeline
+from session import safety
+from session import simulations
+from session import model_trace as trace
+from common.auth import (
     AuthenticationError, create_vr_token, decode_access_token, ensure_can_access_user,
     get_current_admin, get_optional_token, require_token
 )
@@ -38,19 +38,20 @@ from config import (
     POST_QUESTIONNAIRE_CHOICES, POST_QUESTIONNAIRE_QUESTIONS, choice_score, settings,
     validate_settings,
 )
-from dashboard_endpoints import dashboard_router
-from database import db_manager, ensure_str_keys
-from models import (
+from api import dashboard_router
+from storage.database import db_manager, ensure_str_keys
+from api.game_schemas import (
     FinalReportResponse, PostQuestionnaireRequest, SessionCreateResponse, UserLoginRequest
 )
-from reports import assess, build_report
-from services import (
-    ServiceUnavailable, bert_tagger_service, cnn_scoring_service, deepseek_service,
-    elevenlabs_service, mistral_service, simulation_service, t5_analyzer_service,
+from session.reports import assess, build_report
+from session.simulation_codes import simulation_service
+from ai import (
+    ServiceUnavailable, emotion_service, cnn_scoring_service, deepseek_service,
+    elevenlabs_service, mistral_service, t5_analyzer_service,
     whisper_service
 )
-from utils import generate_pdf_report, log_stream_manager, setup_logging
-from vr_pipeline_test_endpoint import pipeline_test_router
+from common.logs import log_stream_manager, setup_logging
+from session.pdf_report import generate_pdf_report
 
 # Windows consoles default to a code page that cannot print every log message
 for stream in (sys.stdout, sys.stderr):
@@ -97,7 +98,7 @@ async def lifespan(app: FastAPI):
         await service.initialize()
     for name, service in (
         ("Mistral", mistral_service),
-        ("Emotion reader", bert_tagger_service),
+        ("Emotion reader", emotion_service),
         ("T5 analyzer", t5_analyzer_service),
         ("CNN scorer", cnn_scoring_service),
     ):
@@ -114,7 +115,7 @@ async def lifespan(app: FastAPI):
         reconnect.cancel()
     await db_manager.disconnect()
     for service in (
-        mistral_service, bert_tagger_service, t5_analyzer_service, cnn_scoring_service
+        mistral_service, emotion_service, t5_analyzer_service, cnn_scoring_service
     ):
         await service.cleanup()
 
@@ -206,7 +207,6 @@ async def unexpected_error(request: Request, exc: Exception):
 
 
 app.include_router(dashboard_router, prefix="/dashboard", tags=["Dashboard"])
-app.include_router(pipeline_test_router)
 
 
 # ========================= REQUEST HELPERS =========================
@@ -268,7 +268,7 @@ async def health_check():
     """Status of every service. "degraded" means at least one step uses a fallback."""
     models = {
         "mistral": mistral_service.is_loaded,
-        "bert": bert_tagger_service.is_loaded,
+        "emotion": emotion_service.is_loaded,
         "t5": t5_analyzer_service.is_loaded,
         "cnn": cnn_scoring_service.is_loaded,
     }
@@ -276,7 +276,7 @@ async def health_check():
     services = {
         "database": database,
         "mistral": models["mistral"],
-        "bert_tagger": models["bert"],
+        "emotion_reader": models["emotion"],
         "t5_analyzer": models["t5"],
         "cnn_scoring": models["cnn"],
         "deepseek_api": await deepseek_service.check_health(),
@@ -304,7 +304,7 @@ async def detailed_health_check():
         "database": await db_manager.get_stats() if database_ready() else {"connected": False},
         "models": {
             "mistral": mistral_service.get_stats(),
-            "bert": bert_tagger_service.get_stats(),
+            "emotion": emotion_service.get_stats(),
             "t5": t5_analyzer_service.get_stats(),
             "cnn": cnn_scoring_service.get_stats(),
         },

@@ -1,10 +1,10 @@
 import pytest
 
-import safety
-import simulations
-from pipeline import redact_pii, safe_mode_reply
-from reports import build_report
-from services import DeepSeekService, MistralService, T5AnalyzerService, one_thought
+from session import safety
+from session import simulations
+from session.pipeline import redact_pii, safe_mode_reply
+from session.reports import build_report
+from ai import DeepSeekService, MistralService, T5AnalyzerService, one_thought
 
 
 @pytest.mark.parametrize("text,category", [
@@ -164,9 +164,9 @@ def test_replies_are_one_spoken_thought(draft, said):
 
 def test_speech_recovers_after_a_failed_start(monkeypatch):
     import asyncio
-    import services
+    import ai.speech
 
-    ears, tries = services.WhisperService(), []
+    ears, tries = ai.speech.WhisperService(), []
 
     def load():
         tries.append(1)
@@ -202,9 +202,9 @@ def test_visitors_behind_the_website_are_told_apart():
 def emotion_reader():
     import asyncio
 
-    from services import BERTTaggerService
+    from ai import EmotionReaderService
 
-    reader = BERTTaggerService()
+    reader = EmotionReaderService()
     asyncio.run(reader.load_model())
     return reader
 
@@ -229,7 +229,7 @@ def test_feelings_are_named_only_when_clear(emotion_reader, text, expected):
 
 
 def test_every_unhappy_feeling_has_a_fitting_reply_and_place(emotion_reader):
-    import pipeline
+    from session import pipeline
 
     reply_tags = set().union(*(topics for topics, _ in pipeline._SAFE_REPLIES))
     place_tags = set().union(*(entry["tags"] for entry in simulations.CATALOGUE.values()))

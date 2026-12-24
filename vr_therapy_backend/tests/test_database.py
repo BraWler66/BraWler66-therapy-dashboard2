@@ -5,7 +5,7 @@ import asyncio
 import pytest
 import pytest_asyncio
 
-from database import DatabaseManager
+from storage.database import DatabaseManager
 
 
 @pytest_asyncio.fixture

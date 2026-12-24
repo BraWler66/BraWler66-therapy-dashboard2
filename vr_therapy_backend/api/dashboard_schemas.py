@@ -5,7 +5,6 @@ Extends the existing models.py with admin and user authentication
 
 from pydantic import BaseModel, Field, field_validator, validator
 from typing import List, Literal, Optional
-from datetime import datetime
 
 
 # ========================= ADMIN AUTHENTICATION =========================

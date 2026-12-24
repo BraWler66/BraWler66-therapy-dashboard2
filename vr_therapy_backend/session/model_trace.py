@@ -9,7 +9,7 @@ import time
 from contextvars import ContextVar
 from typing import Any, Awaitable, Callable, Optional
 
-from database import db_manager
+from storage.database import db_manager
 
 logger = logging.getLogger(__name__)
 
