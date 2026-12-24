@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #eef3ec;
+  --soft: #a9bbb4;
+  --line: rgb(238 243 236 / 0.16);
+  --ember: #ff9270;
+  --tide: #86e4d6;
+  --veil: rgb(5 20 19 / 0.62);
+  --solid: #0a1f1d;
+  --button-ink: #06110f;
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-time='dawn'] {
+  --ink: #12211f;
+  --soft: #3f5651;
+  --line: rgb(18 33 31 / 0.2);
+  --ember: #a63a1c;
+  --tide: #0d5f5c;
+  --veil: rgb(255 250 244 / 0.62);
+  --solid: #fff6ee;
+  --button-ink: #fff6ee;
+}
+
+@layer base {
+  html { background: #04100f; color-scheme: dark; }
+  html[data-time='dawn'] { background: #f7d9c6; color-scheme: light; }
+  p { text-wrap: pretty; }
+  body {
+    @apply min-h-dvh font-body text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    transition: color 1.4s ease;
+  }
+  h1, h2, h3 { @apply font-display; font-weight: 500; line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
+  ::selection { background: var(--ember); color: #06110f; }
+  :focus-visible { outline: 2px solid var(--tide); outline-offset: 4px; border-radius: 6px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full px-6 font-semibold;
+    background: var(--ink); color: var(--button-ink);
+    transition: background 0.3s, transform 0.5s var(--settle), opacity 0.3s;
+  }
+  .button:hover:not(:disabled) { background: var(--ember); transform: scale(1.03); }
+  .button:active:not(:disabled) { transform: scale(0.98); }
+  .button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .button-quiet {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full border border-line px-5 font-medium;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .button-quiet:hover:not(:disabled) { border-color: var(--ink); background: var(--veil); }
+  .button-quiet:disabled { opacity: 0.45; cursor: not-allowed; }
+  .link { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; transition: text-decoration-color 0.3s; }
+  .link:hover { text-decoration-color: currentColor; }
+  .field {
+    @apply w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-lg text-ink;
+    transition: border-color 0.4s;
+  }
+  .field::placeholder { color: var(--soft); opacity: 1; }
+  .field:focus { outline: none; border-color: var(--tide); }
+  .glass { background: var(--veil); border: 1px solid var(--line); backdrop-filter: blur(18px) saturate(1.2); }
+}
+
+/* Words on the shore: the sand behind them deepens just enough to read by */
+.shore-words { background: linear-gradient(to top, var(--veil) 20%, transparent); }
+.shore-choice { background: var(--veil); }
+
+/* Letters widen and narrow in turn, like a breath passing through the word */
+.breathing { display: inline-flex; }
+.breathing > span { animation: widen 6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.22s); font-stretch: 70%; }
+@keyframes widen { 0%, 100% { font-stretch: 62%; } 50% { font-stretch: 142%; } }
+
+/* Words surface one after another as they are said */
+.said > span { display: inline-block; animation: surface 0.9s var(--settle) both; animation-delay: calc(var(--i) * 55ms); }
+@keyframes surface { from { opacity: 0; filter: blur(10px); transform: translateY(0.35em); } }
+
+.rise { animation: rise 1s var(--settle) both; animation-delay: var(--wait, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+
+.working { background: linear-gradient(90deg, var(--soft) 30%, var(--ink) 50%, var(--soft) 70%) 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sweep 2.2s linear infinite; }
+@keyframes sweep { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .breathing > span { font-stretch: 100%; }
+  .working { color: var(--ink); background: none; }
+  html { scroll-behavior: auto !important; }
+}
+
+.drawer::backdrop { background: rgb(4 16 15 / 0.55); }
+.drawer[open] { animation: slide 0.6s var(--settle); }
+@keyframes slide { from { transform: translateX(40%); opacity: 0; } }
+
+.notices { width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }

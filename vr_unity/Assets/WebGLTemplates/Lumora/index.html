@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumora</title>
+<base href="/game/">
+<style>
+@font-face{font-family:Display;src:url(display.woff2);font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Body;src:url(body.woff2);font-weight:100 900}
+:root{--ink:#edf6ec;--soft:#a9c2ba;--tide:#86e4d6;--coral:#ff9d7e}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#030d0c;color:var(--ink);font:500 1.0625rem/1.55 Body,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none}
+#cover{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.5rem,5vw,4.5rem);background:radial-gradient(90% 70% at 78% 18%,#ff9d7e2e,#0000 60%),radial-gradient(80% 90% at 15% 100%,#0f5a4c66,#0000 65%),#030d0c;transition:opacity 1.4s,visibility 1.4s;overflow:auto}
+#cover.gone{opacity:0;visibility:hidden}
+#line{position:absolute;inset:0;width:100%;height:62%;pointer-events:none}
+h1{font:600 clamp(3.6rem,15vw,12rem)/.86 Display,sans-serif;font-stretch:135%;letter-spacing:-.03em;position:relative}
+#cover p{max-width:34rem;margin-top:1.4rem;position:relative}
+#how{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:1.8rem;position:relative;min-height:3.4rem}
+button,a{font:600 1.0625rem Body,sans-serif;color:var(--ink);cursor:pointer}
+#enter{background:var(--ink);color:#06211d;border:0;border-radius:99px;padding:1rem 2rem;transition:background .2s}
+#enter:hover{background:var(--tide)}
+#enter[hidden]{display:none}
+:focus-visible{outline:3px solid var(--tide);outline-offset:3px}
+#state{color:var(--soft);font-variant-numeric:tabular-nums}
+#bar{position:fixed;top:0;right:0;display:flex;gap:.4rem;padding:.8rem;opacity:.75;transition:opacity .2s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar[hidden]{display:none}
+#bar button,#bar a{background:#03100fb3;border:1px solid #86e4d640;border-radius:99px;padding:.5rem 1rem;font-size:.9375rem;text-decoration:none}
+#words{position:fixed;left:50%;bottom:max(1.4rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(44rem,calc(100% - 2rem));padding:.55rem 1.1rem;background:#03100fcc;border-radius:.8rem;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transition:opacity .35s}
+#words.on{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1" aria-label="Lumora, a 3D place where you talk with Noor"></canvas>
+<div id="words" aria-live="polite"></div>
+<div id="bar" hidden><button id="full" type="button">Full screen</button><a href="/">Leave</a></div>
+<main id="cover">
+  <svg id="line" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path id="path" fill="none" stroke="#86e4d6" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path id="done" fill="none" stroke="#ffd9c4" stroke-width="4" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="0 1"/></svg>
+  <h1>Lumora</h1>
+  <p>Sit down with Noor and say what is on your mind. She listens, then takes you somewhere calm.</p>
+  <p id="how">Drag to look around and click to choose. To talk with your voice, allow the microphone when the browser asks. Headphones make it better.</p>
+  <div class="row"><button id="enter" type="button" hidden>Step inside</button><span id="state" role="status">Opening the house by the sea</span></div>
+</main>
+<script src="lumora.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), state = $('state'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let loaded = 0, ready = false;
+// A tangled line that settles as the place arrives
+let calm = 0;
+(function draw(t) {
+  calm += (loaded - calm) * .04;
+  let d = '';
+  for (let i = 0; i <= 160; i++) {
+    const k = i / 160, a = (1 - calm) * 120 * Math.sin(Math.PI * k), s = still ? 0 : t / 1000;
+    const x = 1200 * k + a * Math.sin(k * 34 + s * .7), y = 270 + a * Math.sin(k * 41 + s * .9) + 26 * Math.sin(k * 7 + s * .8);
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }
+  $('path').setAttribute('d', d); $('done').setAttribute('d', d);
+  $('done').setAttribute('stroke-dasharray', calm.toFixed(3) + ' 1');
+  if (!$('cover').classList.contains('gone')) requestAnimationFrame(draw);
+})(0);
+const fail = (text) => { state.textContent = text; state.style.color = 'var(--coral)'; };
+$('enter').onclick = () => {
+  window.Lumora.entered = true;
+  $('cover').classList.add('gone'); $('cover').inert = true;
+  $('bar').hidden = false;
+  $('unity-canvas').focus();
+};
+$('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+if (!document.documentElement.requestFullscreen) $('full').hidden = true;
+document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+const watch = setInterval(() => {
+  if (document.body.dataset.step !== 'ready') return;
+  clearInterval(watch); loaded = 1; state.textContent = ''; $('enter').hidden = false; $('enter').focus({ preventScroll: true });
+}, 100);
+if (!document.createElement('canvas').getContext('webgl2')) fail('This browser cannot show 3D. Try the latest Chrome, Edge or Firefox.');
+else {
+  const s = document.createElement('script');
+  s.src = 'Build/{{{ LOADER_FILENAME }}}';
+  s.onerror = () => fail('The download stopped. Check the connection and reload the page.');
+  s.onload = () => createUnityInstance($('unity-canvas'), {
+    dataUrl: 'Build/{{{ DATA_FILENAME }}}', frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}', codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+    streamingAssetsUrl: 'StreamingAssets', companyName: {{{ JSON.stringify(COMPANY_NAME) }}}, productName: {{{ JSON.stringify(PRODUCT_NAME) }}}, productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    devicePixelRatio: Math.min(devicePixelRatio, 1.5),
+  }, (p) => { loaded = p * .95; if (p < 1) state.textContent = `Opening the house by the sea, ${Math.round(p * 95)}%`; })
+    .then((u) => { window.unity = u; }, (e) => { console.error(e); fail('Lumora could not start in this browser. Close other tabs and reload the page.'); });
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

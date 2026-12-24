@@ -1,0 +1,6 @@
+<linker>
+  <!-- Unity adds this itself to every sphere made in code -->
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.SphereCollider" preserve="all"/>
+  </assembly>
+</linker>

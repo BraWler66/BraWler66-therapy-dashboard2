@@ -1,4 +1,31 @@
-node_modules/ 
-.next/ 
-out/ 
-.env.local 
+# Secrets and private data
+.env
+.env.local
+.env.*.local
+*.db
+*.log
+logs/
+data/
+
+# Models are large and are not in this repository (see README)
+AI Analyzer (T5)/
+Auto Tagger (Bert)/
+Chat_bot (Mistralai)/
+Emotion Reader (RoBERTa)/
+Text CNN (custom)/
+local_models/
+*.gguf
+*.safetensors
+
+# Built or installed
+node_modules/
+.next/
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+therapy-dashboard/public/game/
+vr_unity/Library/
+vr_unity/Temp/
+vr_unity/Logs/
+vr_unity/Build/
+vr_unity/UserSettings/
