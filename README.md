@@ -54,6 +54,14 @@ flowchart LR
   points for ready-made answers, and the message shown when someone may be in danger.
 - **Every model run is recorded** with its result and time, and shown at the end of a session.
 
+### Training data
+
+| Model | Trained on |
+|---|---|
+| RoBERTa | [EmpatheticDialogues](https://github.com/facebookresearch/EmpatheticDialogues), public conversations written for research |
+| T5-large, TextCNN | Synthetic examples written by DeepSeek, not real patients |
+| Mistral 7B (LoRA) | A public dataset from Hugging Face; its name is still being confirmed |
+
 ## Results so far
 
 The emotion model, on conversations it had never seen (one training run):
