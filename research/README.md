@@ -1,24 +1,21 @@
-# Emotion model: training and results
+# Research
 
-`train.py SEED` fine-tunes RoBERTa on EmpatheticDialogues (32 feelings). Set `LUMORA_RESEARCH`
-to a folder that holds `data/ed/empatheticdialogues/{train,valid,test}.csv`; the model is
-saved in its `models` folder. The test split is read once, at the end.
-
-`compare.py` compares it with the earlier BERT tagger on the labels they share, and checks the
-rule Lumora uses to name a feeling. It needs the old model's `label_mappings.json` in
-`old-bert/`. `emotion-seed1.json` holds the results of seed 1.
-
-| Test (2,547 conversations never seen in training) | 32 feelings | 8 groups |
-|---|---|---|
-| Described situations | 60.7% | 84.7% |
-| First chat messages | 50.6% | 77.2% |
-
-These are the results of one training run. The dataset's licence (CC BY-NC 4.0) allows non-commercial use only.
+| Page | What it answers |
+|---|---|
+| [RESULTS.md](RESULTS.md) | How good is the emotion model, and against what? |
+| [DATA.md](DATA.md) | What was the conversation model trained on? |
+| [METHOD.md](../docs/METHOD.md) | How does each step of Lumora work? |
+| [ETHICS.md](../docs/ETHICS.md) | What is stored, and what must not be claimed? |
 
 | File | What it does |
 |---|---|
-| `train.py` | Trains and tests the emotion model |
-| `baseline.py` | Word counting on the same labels, for comparison |
+| `train.py SEED` | Fine-tunes RoBERTa on EmpatheticDialogues (32 feelings). The test part is read once, at the end |
+| `tables.py`, `tables.json` | Every number in RESULTS.md, with 95% intervals |
+| `charts.py`, `figures/` | The charts |
+| `baseline.py` | Word counting on the same labels |
 | `old_bert.py`, `old-bert.json` | Tests the project's earlier BERT tagger |
-| `compare.py` | Old and new model side by side |
+| `compare.py` | Old and new model side by side, and the choice of the 60% limits |
 | `pleasant.py` | How sure the model must be before it calls something pleasant |
+| `emotion-seed1.json` | Results of the training run |
+
+EmpatheticDialogues is licensed for non-commercial use only (CC BY-NC 4.0), and so is a model trained on it here.

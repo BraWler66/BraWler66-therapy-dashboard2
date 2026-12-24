@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Lumora in your work, please cite it as below."
+title: "Lumora: a local multi-model AI companion for guided calm in virtual reality"
+type: software
+authors:
+  - given-names: Babar
+    family-names: Ali
+    affiliation: "Bahria University Islamabad"
+  - name: "The Lumora team"
+repository-code: "https://github.com/BraWler66/lumora"
+keywords: [virtual reality, mental health, large language models, emotion recognition, local inference]
+date-released: "2026-12-24"

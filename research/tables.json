@@ -1,0 +1,563 @@
+{
+ "shared_labels": [
+  "afraid",
+  "angry",
+  "anticipating",
+  "anxious",
+  "apprehensive",
+  "ashamed",
+  "caring",
+  "confident",
+  "disappointed",
+  "disgusted",
+  "embarrassed",
+  "excited",
+  "faithful",
+  "grateful",
+  "hopeful",
+  "impressed",
+  "jealous",
+  "lonely",
+  "nostalgic",
+  "prepared",
+  "proud",
+  "sad",
+  "sentimental",
+  "surprised",
+  "trusting"
+ ],
+ "situation": {
+  "n": 2547,
+  "roberta": {
+   "acc32": [
+    0.6074,
+    0.5885,
+    0.6258
+   ],
+   "f1_32": 0.5966,
+   "acc8": [
+    0.8469,
+    0.8327,
+    0.861
+   ],
+   "f1_8": 0.8131
+  },
+  "words": {
+   "acc32": [
+    0.4751,
+    0.4558,
+    0.4947
+   ],
+   "f1_32": 0.4698,
+   "acc8": [
+    0.7346,
+    0.7173,
+    0.7519
+   ],
+   "f1_8": 0.6865
+  },
+  "shared25": {
+   "n": 2025,
+   "roberta": {
+    "acc": [
+     0.6751,
+     0.6548,
+     0.6958
+    ],
+    "f1": 0.67
+   },
+   "bert": {
+    "acc": [
+     0.4237,
+     0.402,
+     0.445
+    ],
+    "f1": 0.3882
+   },
+   "words": {
+    "acc": [
+     0.5328,
+     0.5106,
+     0.5541
+    ],
+    "f1": 0.5266
+   },
+   "mcnemar_vs_bert": {
+    "only_roberta_right": 666,
+    "only_other_right": 157,
+    "p": 2.5248917805454374e-75
+   },
+   "mcnemar_vs_words": {
+    "only_roberta_right": 429,
+    "only_other_right": 141,
+    "p": 9.075572466014282e-35
+   }
+  },
+  "per_feeling": {
+   "afraid": {
+    "precision": 0.333,
+    "recall": 0.315,
+    "f1": 0.324,
+    "n": 73
+   },
+   "angry": {
+    "precision": 0.356,
+    "recall": 0.19,
+    "f1": 0.248,
+    "n": 84
+   },
+   "annoyed": {
+    "precision": 0.642,
+    "recall": 0.67,
+    "f1": 0.656,
+    "n": 91
+   },
+   "anticipating": {
+    "precision": 0.556,
+    "recall": 0.411,
+    "f1": 0.472,
+    "n": 73
+   },
+   "anxious": {
+    "precision": 0.472,
+    "recall": 0.436,
+    "f1": 0.453,
+    "n": 78
+   },
+   "apprehensive": {
+    "precision": 0.542,
+    "recall": 0.451,
+    "f1": 0.492,
+    "n": 71
+   },
+   "ashamed": {
+    "precision": 0.52,
+    "recall": 0.2,
+    "f1": 0.289,
+    "n": 65
+   },
+   "caring": {
+    "precision": 0.707,
+    "recall": 0.812,
+    "f1": 0.756,
+    "n": 80
+   },
+   "confident": {
+    "precision": 0.56,
+    "recall": 0.68,
+    "f1": 0.614,
+    "n": 75
+   },
+   "content": {
+    "precision": 0.679,
+    "recall": 0.724,
+    "f1": 0.701,
+    "n": 76
+   },
+   "devastated": {
+    "precision": 0.516,
+    "recall": 0.701,
+    "f1": 0.595,
+    "n": 67
+   },
+   "disappointed": {
+    "precision": 0.598,
+    "recall": 0.716,
+    "f1": 0.652,
+    "n": 81
+   },
+   "disgusted": {
+    "precision": 0.758,
+    "recall": 0.837,
+    "f1": 0.796,
+    "n": 86
+   },
+   "embarrassed": {
+    "precision": 0.687,
+    "recall": 0.704,
+    "f1": 0.695,
+    "n": 81
+   },
+   "excited": {
+    "precision": 0.538,
+    "recall": 0.549,
+    "f1": 0.543,
+    "n": 91
+   },
+   "faithful": {
+    "precision": 0.667,
+    "recall": 0.72,
+    "f1": 0.692,
+    "n": 50
+   },
+   "furious": {
+    "precision": 0.494,
+    "recall": 0.567,
+    "f1": 0.528,
+    "n": 67
+   },
+   "grateful": {
+    "precision": 0.644,
+    "recall": 0.684,
+    "f1": 0.663,
+    "n": 95
+   },
+   "guilty": {
+    "precision": 0.551,
+    "recall": 0.731,
+    "f1": 0.628,
+    "n": 67
+   },
+   "hopeful": {
+    "precision": 0.632,
+    "recall": 0.531,
+    "f1": 0.577,
+    "n": 81
+   },
+   "impressed": {
+    "precision": 0.689,
+    "recall": 0.765,
+    "f1": 0.725,
+    "n": 81
+   },
+   "jealous": {
+    "precision": 0.846,
+    "recall": 0.671,
+    "f1": 0.748,
+    "n": 82
+   },
+   "joyful": {
+    "precision": 0.385,
+    "recall": 0.361,
+    "f1": 0.373,
+    "n": 83
+   },
+   "lonely": {
+    "precision": 0.814,
+    "recall": 0.897,
+    "f1": 0.854,
+    "n": 78
+   },
+   "nostalgic": {
+    "precision": 0.615,
+    "recall": 0.831,
+    "f1": 0.707,
+    "n": 77
+   },
+   "prepared": {
+    "precision": 0.767,
+    "recall": 0.727,
+    "f1": 0.747,
+    "n": 77
+   },
+   "proud": {
+    "precision": 0.688,
+    "recall": 0.667,
+    "f1": 0.677,
+    "n": 96
+   },
+   "sad": {
+    "precision": 0.565,
+    "recall": 0.545,
+    "f1": 0.555,
+    "n": 88
+   },
+   "sentimental": {
+    "precision": 0.66,
+    "recall": 0.363,
+    "f1": 0.468,
+    "n": 91
+   },
+   "surprised": {
+    "precision": 0.637,
+    "recall": 0.622,
+    "f1": 0.629,
+    "n": 127
+   },
+   "terrified": {
+    "precision": 0.439,
+    "recall": 0.662,
+    "f1": 0.528,
+    "n": 71
+   },
+   "trusting": {
+    "precision": 0.721,
+    "recall": 0.688,
+    "f1": 0.704,
+    "n": 64
+   }
+  },
+  "rule": {
+   "names_something": 0.7562,
+   "exact_feeling": 0.5116,
+   "right_when_named": 0.8141
+  }
+ },
+ "message": {
+  "n": 2547,
+  "roberta": {
+   "acc32": [
+    0.5061,
+    0.4861,
+    0.5257
+   ],
+   "f1_32": 0.4963,
+   "acc8": [
+    0.7723,
+    0.7562,
+    0.7888
+   ],
+   "f1_8": 0.7301
+  },
+  "words": {
+   "acc32": [
+    0.4068,
+    0.3875,
+    0.4256
+   ],
+   "f1_32": 0.4016,
+   "acc8": [
+    0.682,
+    0.6639,
+    0.7
+   ],
+   "f1_8": 0.624
+  },
+  "shared25": {
+   "n": 2025,
+   "roberta": {
+    "acc": [
+     0.5709,
+     0.5491,
+     0.5926
+    ],
+    "f1": 0.5663
+   },
+   "bert": {
+    "acc": [
+     0.4119,
+     0.3906,
+     0.4346
+    ],
+    "f1": 0.3817
+   },
+   "words": {
+    "acc": [
+     0.4622,
+     0.4405,
+     0.483
+    ],
+    "f1": 0.4586
+   },
+   "mcnemar_vs_bert": {
+    "only_roberta_right": 551,
+    "only_other_right": 229,
+    "p": 1.9154402194311175e-31
+   },
+   "mcnemar_vs_words": {
+    "only_roberta_right": 382,
+    "only_other_right": 162,
+    "p": 1.6840802972148534e-21
+   }
+  },
+  "per_feeling": {
+   "afraid": {
+    "precision": 0.333,
+    "recall": 0.274,
+    "f1": 0.301,
+    "n": 73
+   },
+   "angry": {
+    "precision": 0.319,
+    "recall": 0.179,
+    "f1": 0.229,
+    "n": 84
+   },
+   "annoyed": {
+    "precision": 0.515,
+    "recall": 0.549,
+    "f1": 0.532,
+    "n": 91
+   },
+   "anticipating": {
+    "precision": 0.351,
+    "recall": 0.274,
+    "f1": 0.308,
+    "n": 73
+   },
+   "anxious": {
+    "precision": 0.386,
+    "recall": 0.41,
+    "f1": 0.398,
+    "n": 78
+   },
+   "apprehensive": {
+    "precision": 0.453,
+    "recall": 0.338,
+    "f1": 0.387,
+    "n": 71
+   },
+   "ashamed": {
+    "precision": 0.289,
+    "recall": 0.169,
+    "f1": 0.214,
+    "n": 65
+   },
+   "caring": {
+    "precision": 0.631,
+    "recall": 0.662,
+    "f1": 0.646,
+    "n": 80
+   },
+   "confident": {
+    "precision": 0.47,
+    "recall": 0.52,
+    "f1": 0.494,
+    "n": 75
+   },
+   "content": {
+    "precision": 0.564,
+    "recall": 0.579,
+    "f1": 0.571,
+    "n": 76
+   },
+   "devastated": {
+    "precision": 0.408,
+    "recall": 0.597,
+    "f1": 0.485,
+    "n": 67
+   },
+   "disappointed": {
+    "precision": 0.462,
+    "recall": 0.444,
+    "f1": 0.453,
+    "n": 81
+   },
+   "disgusted": {
+    "precision": 0.558,
+    "recall": 0.616,
+    "f1": 0.586,
+    "n": 86
+   },
+   "embarrassed": {
+    "precision": 0.662,
+    "recall": 0.63,
+    "f1": 0.646,
+    "n": 81
+   },
+   "excited": {
+    "precision": 0.451,
+    "recall": 0.505,
+    "f1": 0.477,
+    "n": 91
+   },
+   "faithful": {
+    "precision": 0.526,
+    "recall": 0.6,
+    "f1": 0.561,
+    "n": 50
+   },
+   "furious": {
+    "precision": 0.446,
+    "recall": 0.373,
+    "f1": 0.407,
+    "n": 67
+   },
+   "grateful": {
+    "precision": 0.495,
+    "recall": 0.547,
+    "f1": 0.52,
+    "n": 95
+   },
+   "guilty": {
+    "precision": 0.5,
+    "recall": 0.687,
+    "f1": 0.579,
+    "n": 67
+   },
+   "hopeful": {
+    "precision": 0.493,
+    "recall": 0.457,
+    "f1": 0.474,
+    "n": 81
+   },
+   "impressed": {
+    "precision": 0.61,
+    "recall": 0.617,
+    "f1": 0.613,
+    "n": 81
+   },
+   "jealous": {
+    "precision": 0.71,
+    "recall": 0.537,
+    "f1": 0.611,
+    "n": 82
+   },
+   "joyful": {
+    "precision": 0.288,
+    "recall": 0.277,
+    "f1": 0.282,
+    "n": 83
+   },
+   "lonely": {
+    "precision": 0.716,
+    "recall": 0.744,
+    "f1": 0.73,
+    "n": 78
+   },
+   "nostalgic": {
+    "precision": 0.543,
+    "recall": 0.649,
+    "f1": 0.592,
+    "n": 77
+   },
+   "prepared": {
+    "precision": 0.649,
+    "recall": 0.649,
+    "f1": 0.649,
+    "n": 77
+   },
+   "proud": {
+    "precision": 0.558,
+    "recall": 0.604,
+    "f1": 0.58,
+    "n": 96
+   },
+   "sad": {
+    "precision": 0.417,
+    "recall": 0.455,
+    "f1": 0.435,
+    "n": 88
+   },
+   "sentimental": {
+    "precision": 0.596,
+    "recall": 0.374,
+    "f1": 0.459,
+    "n": 91
+   },
+   "surprised": {
+    "precision": 0.6,
+    "recall": 0.614,
+    "f1": 0.607,
+    "n": 127
+   },
+   "terrified": {
+    "precision": 0.407,
+    "recall": 0.648,
+    "f1": 0.5,
+    "n": 71
+   },
+   "trusting": {
+    "precision": 0.586,
+    "recall": 0.531,
+    "f1": 0.557,
+    "n": 64
+   }
+  },
+  "rule": {
+   "names_something": 0.6969,
+   "exact_feeling": 0.4417,
+   "right_when_named": 0.7515
+  }
+ }
+}

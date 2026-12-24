@@ -9,6 +9,8 @@ what every AI model did.
 
 Lumora runs in a web browser, on Windows, and as an app built for Meta Quest 3.
 
+[How it works](docs/METHOD.md) · [Results](research/RESULTS.md) · [Data](research/DATA.md) · [Privacy and ethics](docs/ETHICS.md) · [How to play](HOW%20TO%20PLAY.md) · [Cite](CITATION.cff)
+
 ![Noor's room](docs/images/room.jpg)
 
 | The shore | The lake of stars | The forest stream |
@@ -74,7 +76,8 @@ The emotion model, on conversations it had never seen (one training run):
 On the 25 feelings it shares with the project's earlier BERT model, it is right 67.5% of the
 time, against 42.4%. Scripts and full results are in [research](research).
 
-**Known limits:** English only. Lumora has not been tested with patients or in a clinical study.
+**Known limits:** English only. Lumora has not been tested with patients or in a clinical study,
+so there is no evidence yet that it helps ([more](docs/ETHICS.md)).
 The TextCNN score was not reliable in a small check. The Quest build has not yet been tried on
 a headset.
 
@@ -85,9 +88,9 @@ a headset.
 | [`vr_unity`](vr_unity) | The game: Noor, her room and the three places (Unity 6000.3.31f1) |
 | [`therapy-dashboard`](therapy-dashboard) | The website and admin area (Next.js) |
 | [`vr_therapy_backend`](vr_therapy_backend) | The models, sessions, safety checks and reports (FastAPI, SQLite) |
-| [`research`](research) | Training and evaluation of the emotion model |
+| [`research`](research) | Data, training, results and charts of the emotion model |
 | [`marketing`](marketing) | Cover, launch post and how the video is made |
-| [`docs/images`](docs/images) | Pictures of the game |
+| [`docs`](docs) | The method, privacy and ethics, and pictures of the game |
 
 ## Run it
 
@@ -110,6 +113,10 @@ tests: `python -m pytest tests` in `vr_therapy_backend`.
 
 **Before putting it online:** set `VR_AUTH_REQUIRED=true`, use HTTPS, and read the settings in
 `.env.example`. The defaults are meant for one trusted PC.
+
+## Cite
+
+Use the **Cite this repository** button on GitHub, or [CITATION.cff](CITATION.cff).
 
 ## Credits
 
